@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Ôn tập Hoá 11 học kì I</title>
+<meta name="claude:search" content="Bộ ôn tập tương tác Hoá học 11 cuối học kì I, chương trình Kết nối tri thức. Người học trả lời câu trắc nghiệm và đúng/sai, xem giải thích từng đáp án, lọc theo chủ đề hoặc theo đề, làm lại câu sai. Giao diện xanh dương và vàng, kiểu quiz, flashcard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--blue:light-dark(#0b5fc6,#06203f);--onb:#fff;--card:light-dark(#fff,#0f2f57);--ink:light-dark(#0c1a2e,#eef5ff);--soft:light-dark(#4a5a70,#b3c6e0);--line:light-dark(#c9d6e6,#31527d);--y:#ffd91a;--yb:light-dark(#fff3b0,#3d3a12);--ok:light-dark(#0a7a3f,#62dd98);--okb:light-dark(#d9f5e4,#0d4630);--no:light-dark(#c01f2e,#ff98a0);--nob:light-dark(#ffe0e2,#55202d);--acc:light-dark(#0b5fc6,#8cc2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--blue);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4.4vw,42px);line-height:1.1;font-weight:800}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;font-weight:800}h3{font-size:18px;line-height:1.35;font-weight:600}
+sub,sup{font-size:.72em;line-height:0}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,3vw)}
+header{color:var(--onb);padding-block:26px 18px}
+header .w{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;font-weight:500}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px;box-shadow:0 0 0 2px #0c1a2e}
+button.p{background:var(--y);border-color:var(--y);color:#0c1a2e;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+
+.quiz{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px;padding-block:6px 48px;align-items:start}
+.card{background:var(--card);border-radius:14px;padding:clamp(16px,2.6vw,30px)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--soft);font-size:14px;margin-bottom:12px}.meta b{color:var(--ink);font-weight:600}
+#q{font-size:clamp(17px,1.9vw,20px);line-height:1.5;font-weight:600;white-space:pre-line}
+#opts{display:grid;gap:10px;margin-top:18px}
+#opts button{display:flex;gap:12px;align-items:center;text-align:left;padding:11px 14px;font-weight:500;min-height:52px}
+#opts i{font-style:normal;font-weight:800;flex:none;width:1.4em}#opts em{margin-left:auto;font-style:normal;font-size:14px;font-weight:600;flex:none}
+#opts .sel{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+#opts .ok{background:var(--okb);border-color:var(--ok)}#opts .no{background:var(--nob);border-color:var(--no)}
+#opts .ok em{color:var(--ok)}#opts .no em{color:var(--no)}#opts button:disabled{opacity:1}
+#ex{background:var(--yb);border-radius:10px;padding:16px 18px;margin-top:18px}#ex b{display:block;font-weight:600;margin-bottom:4px}#ex p{white-space:pre-line}#ex button{margin-top:12px;background:transparent;border-color:currentColor}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.nav .p{margin-left:auto}
+aside{display:grid;gap:22px}
+.score{display:flex;gap:18px;align-items:baseline}.score strong{font-size:44px;line-height:1;font-weight:800}
+.t{display:grid;gap:4px}
+.t button{border:0;min-height:44px;padding:6px 8px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;font-size:14.5px;line-height:1.35}
+.t button[aria-pressed=true]{background:var(--yb);font-weight:600}
+.t u{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);display:block;overflow:hidden}.t u s{display:block;height:100%;background:var(--ok)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{font-size:14px;color:var(--soft);display:grid;gap:4px}
+select,input{height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);padding:0 10px;font-size:16px;color:var(--ink);width:100%}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+#grid button{padding:0;font-size:14px}#grid .ok{background:var(--okb);border-color:var(--ok)}#grid .no{background:var(--nob);border-color:var(--no);text-decoration:underline}#grid .sel{background:var(--line)}#grid [aria-current]{outline:3px solid var(--acc);outline-offset:0}
+.fig{margin-top:16px}.fig svg{display:block;width:100%}.cap{font-size:13.5px;color:var(--soft)}
+svg text{fill:currentColor;font:500 13px "Be Vietnam Pro",sans-serif}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}th{font-weight:600}
+@media(max-width:820px){.quiz{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><div class="w"><div><h1>Ôn tập Hoá 11 học kì I</h1><p id="sub">Gộp từ 3 đề ôn, các câu trùng chỉ hỏi một lần</p></div>
+</div></header>
+
+<main id="quiz" class="w quiz">
+<section class="card" aria-live="polite"><div class="meta" id="meta"></div><p id="q"></p><div class="fig" id="fig"></div><div id="opts"></div><div id="ex" hidden></div>
+<div class="nav"><button id="prev">Câu trước</button><button id="redo">Làm lại câu này</button><button id="next" class="p">Câu tiếp</button></div></section>
+<aside class="card">
+<div><div class="score"><strong id="sc"></strong><span id="sct"></span></div></div>
+<div class="seg" role="group" aria-label="Cách chấm"><button id="m-now">Giải thích ngay</button><button id="m-end">Làm hết rồi nộp</button><button id="submit" class="p">Nộp bài</button></div>
+<div class="row"><label>Loại câu<select id="f-type"><option value="">Tất cả</option><option value="tn">Trắc nghiệm</option><option value="ds">Đúng / sai</option></select></label>
+<label>Theo đề<select id="f-de"><option value="">Cả 3 đề</option><option value="1">Đề 1</option><option value="2">Đề 2</option><option value="3">Đề 3</option></select></label></div>
+<div class="t" id="topics"></div>
+<div id="grid"></div>
+<div class="seg"><button id="wrong">Làm lại câu sai</button><button id="shuf">Trộn câu</button><button id="reset">Xoá bài làm</button><button id="undo" hidden>Hoàn tác xoá</button></div>
+</aside></main>
+
+<script>{
+const $=i=>document.getElementById(i);
+const F=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/_\{([^}]+)\}|_(\d+)/g,(m,a,b)=>`<sub>${a||b}</sub>`).replace(/\^\{([^}]+)\}|\^([+-])/g,(m,a,b)=>`<sup>${a||b}</sup>`);
+const T={cb:'Cân bằng hoá học',ax:'Acid, base và nồng độ ion',n:'Nitrogen và ammonia',s:'Sulfur và sulfuric acid',hc:'Đại cương hữu cơ, tách chất',ph:'Công thức phân tử, phổ IR và MS',ct:'Công thức cấu tạo, đồng đẳng, đồng phân'};
+// id, chủ đề, nguồn [đề,câu], câu hỏi, lựa chọn, đáp án đúng (vị trí), giải thích, hình, mục hướng dẫn
+const M=(id,t,src,q,o,a,e,fig,g)=>({id,t,src,q,o,a:[].concat(a),e,fig,g,k:'tn'});
+const D=(id,t,src,q,a,e,fig,g)=>({id,t,src,q,o:['Đúng','Sai'],a:[].concat(a),e,fig,g,k:'ds'});
+const Q=[
+M('1-1','cb',['1.1'],'2SO_2(g) + O_2(g) ⇌ 2SO_3(g), Δ_{r}H^{0}_{298} < 0. Cho các biện pháp:\n(1) Tăng nhiệt độ. (2) Tăng áp suất chung của hệ. (3) Hạ nhiệt độ. (4) Dùng thêm xúc tác V_2O_5. (5) Giảm nồng độ SO_3. (6) Giảm áp suất chung của hệ.\nNhững biện pháp nào làm cân bằng chuyển dịch theo chiều thuận?',['(1), (2), (4), (5)','(2), (3), (5)','(2), (3), (4), (6)','(1), (2), (5)'],1,'Chiều thuận toả nhiệt (ΔH < 0) nên hạ nhiệt độ (3) có lợi. Số mol khí giảm từ 3 xuống 2 nên tăng áp suất (2) có lợi. Lấy bớt SO_3 (5) thì cân bằng chạy về phía tạo thêm SO_3.\nXúc tác (4) chỉ giúp đạt cân bằng nhanh hơn, không làm chuyển dịch cân bằng.'),
+M('2-1','cb',['2.1'],'2NaHCO_3(s) ⇌ Na_2CO_3(s) + CO_2(g) + H_2O(l), Δ_{r}H^{0}_{298} = 129 kJ. Phản ứng xảy ra theo chiều nghịch khi:',['Giảm nhiệt độ','Tăng nhiệt độ','Giảm áp suất','Tăng nhiệt độ và giảm áp suất'],0,'ΔH > 0 nên chiều thuận thu nhiệt, chiều nghịch toả nhiệt. Giảm nhiệt độ thì cân bằng chạy về chiều toả nhiệt, tức chiều nghịch.\nGiảm áp suất làm cân bằng chạy về phía có nhiều mol khí hơn (phía có CO_2), tức chiều thuận.'),
+M('3-6','cb',['3.6'],'H_2(g) + F_2(g) ⇌ 2HF(g), Δ_{r}H^{0}_{298} < 0. Sự biến đổi nào sau đây KHÔNG làm chuyển dịch cân bằng?',['Thay đổi nồng độ khí HF','Thay đổi nhiệt độ','Thay đổi áp suất','Thay đổi nồng độ khí H_2 hoặc F_2'],2,'Hai vế đều có 2 mol khí (1 + 1 = 2) nên áp suất không ảnh hưởng đến cân bằng.\nMẹo: gặp câu về áp suất, đếm số mol khí hai vế trước.'),
+M('1-2','ax',['1.2'],'Theo Brønsted – Lowry, có bao nhiêu ion là base (có khả năng nhận proton) trong các ion: Na^+, Cl^-, CO_3^{2-}, HCO_3^-, CH_3COO^-, NH_4^+, S^{2-}?',['5','2','3','4'],3,'Base là chất nhận H^+: CO_3^{2-}, HCO_3^-, CH_3COO^-, S^{2-}, tổng cộng 4 ion.\nNa^+ và Cl^- trung tính (gốc của base mạnh và acid mạnh). NH_4^+ là acid vì cho H^+. HCO_3^- lưỡng tính nên vẫn được tính là base.'),
+M('2-2','ax',['2.2'],'Theo thuyết Brønsted – Lowry, chất/ion nào sau đây là base?',['CH_3COOH','Fe^{3+}','CO_3^{2-}','NH_4^+'],2,'CO_3^{2-} + H_2O ⇌ HCO_3^- + OH^-: CO_3^{2-} nhận H^+ nên là base.\nCH_3COOH, NH_4^+ và Fe^{3+} (trong nước) đều có tính acid.'),
+M('3-3','ax',['3.3'],'Theo thuyết Brønsted – Lowry, trong các chất H_2O, NH_3, HCO_3^-, HS^- có bao nhiêu chất lưỡng tính (vừa có khả năng nhường H^+, vừa có khả năng nhận H^+)?',['3','4','1','2'],0,'Lưỡng tính: H_2O (tạo OH^- hoặc H_3O^+), HCO_3^- (tạo CO_3^{2-} hoặc H_2CO_3), HS^- (tạo S^{2-} hoặc H_2S).\nNH_3 trong nước chỉ nhận H^+ tạo NH_4^+ nên chỉ là base.'),
+M('1-3','ax',['1.3'],'Trộn 50 mL dung dịch NaCl 0,1 M với 150 mL dung dịch CaCl_2 0,2 M. Nồng độ ion Cl^- trong dung dịch sau khi trộn là:',['0,325 M','0,175 M','0,3 M','0,25 M'],0,'Từ NaCl: 0,05 · 0,1 = 0,005 mol Cl^-.\nTừ CaCl_2: 0,15 · 0,2 · 2 = 0,06 mol Cl^- (mỗi CaCl_2 cho 2 Cl^-).\nTổng 0,065 mol trong 0,2 L, nên [Cl^-] = 0,065 : 0,2 = 0,325 M.\nHay quên nhân 2: khi đó sẽ ra nhầm 0,175 M.'),
+M('2-3','ax',['2.3'],'Trộn 100 mL dung dịch Na_2SO_4 0,1 M với 100 mL dung dịch NaCl 0,2 M thu được dung dịch Y. Nồng độ ion Na^+ trong Y là:',['0,2 M','0,22 M','0,19 M','0,11 M'],0,'Từ Na_2SO_4: 0,1 · 0,1 · 2 = 0,02 mol. Từ NaCl: 0,1 · 0,2 = 0,02 mol.\n[Na^+] = 0,04 : 0,2 = 0,2 M.'),
+M('1-6','ax',['1.6'],'Chuẩn độ 10 mL dung dịch HCl cần 20 mL dung dịch NaOH 0,1 M. Nồng độ của dung dịch HCl là:',['0,1 M','0,2 M','0,01 M','0,02 M'],1,'HCl + NaOH → NaCl + H_2O, tỉ lệ 1 : 1 nên C(HCl) · V(HCl) = C(NaOH) · V(NaOH).\nC(HCl) = 0,1 · 20 : 10 = 0,2 M. Hai thể tích cùng đơn vị thì không cần đổi ra lít.'),
+M('2-6','ax',['2.6'],'Chuẩn độ 10 mL dung dịch HCl cần 30 mL dung dịch NaOH 0,1 M. Nồng độ của dung dịch HCl là:',['0,1 M','0,3 M','0,01 M','0,02 M'],1,'C(HCl) = 0,1 · 30 : 10 = 0,3 M.'),
+M('1-4','n',['1.4'],'Khí N_2 thể hiện tính khử trong phản ứng với:',['H_2','O_2','Li','Mg'],1,'N_2 + O_2 ⇌ 2NO: số oxi hoá của N tăng từ 0 lên +2 nên N_2 là chất khử.\nVới H_2, Li, Mg, số oxi hoá của N giảm từ 0 xuống −3 nên N_2 là chất oxi hoá.'),
+M('1-5','n',['1.5'],'Dãy các muối ammonium nào khi bị nhiệt phân tạo thành khí NH_3?',['NH_4Cl, NH_4HCO_3, (NH_4)_2CO_3','NH_4Cl, NH_4NO_3, NH_4HCO_3','NH_4Cl, NH_4NO_3, NH_4NO_2','NH_4NO_3, NH_4HCO_3, (NH_4)_2CO_3'],0,'Muối ammonium của acid không có tính oxi hoá mạnh (Cl^-, HCO_3^-, CO_3^{2-}) nhiệt phân cho NH_3.\nNH_4NO_3 → N_2O + 2H_2O và NH_4NO_2 → N_2 + 2H_2O, không cho NH_3. Thấy hai muối này thì loại đáp án.'),
+M('2-4','n',['2.4'],'Khí N_2 thể hiện tính oxi hoá trong phản ứng với:',['H_2','O_2','Li','Mg'],[0,2,3],'Câu này trong đề có vấn đề: N_2 là chất oxi hoá khi tác dụng với cả H_2, Li và Mg (N từ 0 xuống −3), nên có tới 3 lựa chọn đúng. Chỉ riêng với O_2 thì N_2 là chất khử.\nCó thể đề định hỏi "tính khử", khi đó đáp án là O_2. Nên hỏi lại giáo viên. Ở đây mình chấm đúng cho H_2, Li, Mg.'),
+M('2-5','n',['2.5','3.14'],'Tính chất hoá học của ammonia là:',['tính acid và tính khử','tính acid và tính oxi hoá','tính base và tính oxi hoá','tính base và tính khử'],3,'NH_3 còn cặp electron tự do trên N nên nhận H^+: có tính base. N có số oxi hoá −3, thấp nhất, nên chỉ có thể tăng: có tính khử.'),
+M('3-12','n',['3.12'],'Trong các gói bánh snack có chứa khí X không màu, không mùi, nhẹ hơn không khí, giúp bảo quản bánh tốt hơn. Khí X là:',['N_2','O_2','O_3','NH_3'],0,'N_2 khá trơ ở nhiệt độ thường, M = 28 < 29 nên hơi nhẹ hơn không khí, giữ bánh không bị oxi hoá.\nO_2 và O_3 làm bánh nhanh hỏng và nặng hơn không khí. NH_3 có mùi khai.'),
+M('1-7','s',['1.7'],'S + HNO_3 (đặc) → H_2SO_4 + NO_2 + H_2O. Tổng hệ số các chất tham gia phản ứng là:',['6','7','9','8'],1,'S từ 0 lên +6: nhường 6e. N từ +5 xuống +4: nhận 1e, nên cần 6 HNO_3.\nS + 6HNO_3 → H_2SO_4 + 6NO_2 + 2H_2O. Chất tham gia: 1 + 6 = 7.\nĐọc kĩ: đề hỏi chất tham gia, không hỏi cả phương trình.'),
+M('1-8','s',['1.8'],'Chỉ dùng một thuốc thử nào sau đây để phân biệt các lọ đựng riêng biệt SO_2 và CO_2?',['dung dịch Ba(OH)_2','dung dịch NaOH','dung dịch Br_2','dung dịch Ca(OH)_2'],2,'SO_2 có tính khử nên làm mất màu nước bromine: SO_2 + Br_2 + 2H_2O → H_2SO_4 + 2HBr. CO_2 không phản ứng.\nBa(OH)_2 và Ca(OH)_2 đều cho kết tủa trắng với cả hai khí. NaOH hấp thụ cả hai mà không có hiện tượng rõ.'),
+M('1-9','s',['1.9'],'Cho các chất: S, SO_2, H_2S, H_2SO_4. Số chất mà sulfur vừa có tính oxi hoá, vừa có tính khử là:',['1','2','3','4'],1,'Xét số oxi hoá của S. Số oxi hoá trung gian thì có cả hai tính: S (0) và SO_2 (+4).\nH_2S (−2) là mức thấp nhất, chỉ có tính khử. H_2SO_4 (+6) là mức cao nhất, chỉ có tính oxi hoá.'),
+M('1-11','s',['1.11'],'Sản phẩm tạo thành giữa phản ứng FeO với H_2SO_4 đặc, đun nóng là:',['Fe_2(SO_4)_3, SO_2, H_2O','Fe_2(SO_4)_3, H_2O','FeSO_4, SO_2, H_2O'],0,'H_2SO_4 đặc, nóng oxi hoá Fe^{2+} lên Fe^{3+}, đồng thời S^{+6} bị khử thành SO_2:\n2FeO + 4H_2SO_4 → Fe_2(SO_4)_3 + SO_2 + 4H_2O.\nTrong đề, phương án C và D in giống hệt nhau nên ở đây chỉ giữ một.'),
+M('1-12','s',['1.12'],'Dãy kim loại phản ứng được với dung dịch H_2SO_4 loãng là:',['Ag, Ba, Fe','Mg, Al, Fe','Cu, Zn, Na','Au, Pt, Al'],1,'H_2SO_4 loãng chỉ tác dụng với kim loại đứng trước H trong dãy hoạt động. Ag, Cu, Au, Pt đứng sau H nên loại A, C, D.'),
+M('2-7','s',['2.7'],'Hơi thuỷ ngân rất độc. Khi làm vỡ nhiệt kế thuỷ ngân, chất bột dùng để rắc lên thuỷ ngân rồi gom lại là:',['vôi sống','cát','muối ăn','sulfur'],3,'Hg + S → HgS xảy ra ngay ở nhiệt độ thường, tạo chất rắn khó bay hơi, dễ gom.'),
+M('2-8','s',['2.8'],'Oxide X là chất khí, mùi hắc, độc (gây ho, viêm đường hô hấp). X được dùng tẩy trắng bột gỗ, sản xuất sulfuric acid. Công thức của X là:',['CO_2','H_2S','SO_2','P_2O_5'],2,'Mùi hắc, tẩy trắng bột gỗ, nguyên liệu sản xuất H_2SO_4: đó là SO_2.\nCO_2 không mùi, H_2S có mùi trứng thối và không phải oxide, P_2O_5 là chất rắn.'),
+M('2-9','s',['2.9'],'Những kim loại nào dưới đây thụ động trong H_2SO_4 đặc, nguội?',['Cu, Fe, Cr','Al, Fe, Cr','Zn, Al, Mg','Zn, Fe, Al'],1,'Nhớ bộ ba Al, Fe, Cr: bị thụ động trong H_2SO_4 đặc nguội và HNO_3 đặc nguội do tạo màng oxide bền.'),
+M('3-1','s',['3.1'],'Cho 20 gam hỗn hợp gồm Fe và Cu tác dụng với dung dịch H_2SO_4 loãng dư, thu được 4,958 lít khí hydrogen (đkc), dung dịch A và m gam kim loại không tan. Giá trị của m là:',['8,8','11,2','6,8','12,8'],0,'Chỉ Fe phản ứng: Fe + H_2SO_4 → FeSO_4 + H_2.\nn(H_2) = 4,958 : 24,79 = 0,2 mol, nên m(Fe) = 0,2 · 56 = 11,2 g.\nKim loại không tan là Cu: m = 20 − 11,2 = 8,8 g. Cẩn thận: 11,2 là khối lượng Fe, có trong phương án B để gài.'),
+M('3-9','s',['3.9'],'Các kim loại đều tác dụng được với dung dịch HCl nhưng không tác dụng với H_2SO_4 đặc, nguội là:',['Fe, Al, Cr','Cu, Fe, Al','Cu, Pb, Ag','Fe, Mg, Al'],0,'Fe, Al, Cr tan trong HCl nhưng bị thụ động trong H_2SO_4 đặc nguội.\nCu và Ag không tác dụng với HCl. Mg vẫn tan trong H_2SO_4 đặc nguội.'),
+M('3-15','s',['3.15'],'Trường hợp nào H_2SO_4 đặc, nóng và H_2SO_4 loãng cho sản phẩm giống nhau?',['CaCO_3','Fe_3O_4','Mg','Fe(OH)_2'],0,'Trong CaCO_3 không có nguyên tố nào bị oxi hoá thêm, nên cả hai acid đều cho CaSO_4 + CO_2 + H_2O.\nFe_3O_4, Fe(OH)_2 (có Fe^{2+}) và Mg là chất khử: gặp acid đặc nóng sẽ tạo thêm SO_2.'),
+M('1-13','hc',['1.13','3.13'],'Dãy các hợp chất nào sau đây là hợp chất hữu cơ?',['C_6H_6, CH_4, C_2H_5OH','CH_4, C_2H_6, CO','CH_4, C_2H_2, CO_2','C_2H_2, CO, CO_2'],0,'Hợp chất hữu cơ là hợp chất của carbon, trừ CO, CO_2, muối carbonate, cyanide, carbide…\nCác phương án còn lại đều lẫn CO hoặc CO_2 nên loại.'),
+M('1-14','hc',['1.14','3.11'],'Hợp chất hữu cơ nào sau đây có chứa nhóm chức –CHO trong phân tử?',['Alcohol','Ether','Aldehyde','Ester'],2,'–CHO là nhóm chức aldehyde. Alcohol: –OH. Ether: –O–. Ester: –COO–. Carboxylic acid: –COOH.'),
+M('1-16','hc',['1.16','3.2'],'Gừng tươi gọt vỏ, giã nhuyễn, cho vào nồi nước nấu sôi khoảng 10 phút, để nguội và chắt lấy nước uống. Cách làm trên đã vận dụng phương pháp nào để tách tinh dầu và các chất trong củ gừng?',['Chiết','Chưng cất','Kết tinh','Sắc kí'],0,'Nước nóng hoà tan các chất từ bã gừng rắn, rồi chắt lấy phần nước: đây là chiết lỏng – rắn, giống pha trà hay ngâm rượu thuốc.\nKhông phải chưng cất vì không thu hơi rồi ngưng tụ.'),
+M('1-17','hc',['1.17'],'Phương pháp chưng cất dùng để tách biệt các chất:',['có nhiệt độ sôi khác nhau','có nguyên tử khối khác nhau','có độ tan khác nhau','có khối lượng riêng khác nhau'],0,'Chưng cất: nhiệt độ sôi khác nhau. Chiết: độ tan khác nhau trong hai môi trường không trộn lẫn. Kết tinh: độ tan của chất rắn thay đổi theo nhiệt độ.'),
+M('1-18','hc',['1.18'],'Dầu hoả là chất lỏng không tan trong nước và nhẹ hơn nước. Để tách dầu hoả ra khỏi nước, người ta dùng phương pháp:',['Chiết','Chưng cất','Kết tinh','Sắc kí'],0,'Hai chất lỏng không tan vào nhau tạo thành hai lớp. Cho vào phễu chiết, mở khoá lấy lớp nước ở dưới, còn lại dầu hoả.'),
+M('2-10','hc',['2.10'],'Phương pháp kết tinh dùng để tách và tinh chế các chất:',['khí','lỏng','rắn','huyền phù'],2,'Kết tinh dùng cho chất rắn có độ tan thay đổi theo nhiệt độ: hoà tan nóng cho bão hoà, rồi để nguội cho tinh thể tách ra.'),
+M('2-11','hc',['2.11'],'Trong thành phần phân tử hợp chất hữu cơ nhất thiết phải có nguyên tố:',['carbon','hydrogen','oxygen','nitrogen'],0,'Hợp chất hữu cơ là hợp chất của carbon. Thường có H nhưng không bắt buộc, ví dụ CCl_4.'),
+M('2-12','hc',['2.12'],'Alcohol là hợp chất hữu cơ trong phân tử có nhóm chức:',['–CHO','–COO–','–OH','–COOH'],2,'–OH (gắn với C no) là nhóm chức alcohol. –CHO: aldehyde. –COO–: ester. –COOH: carboxylic acid.'),
+M('3-16','hc',['3.16'],'Phương pháp chiết dùng để tách biệt các chất:',['có nguyên tử khối khác nhau','có nhiệt độ sôi khác nhau','có độ tan khác nhau','có khối lượng riêng khác nhau'],2,'Chiết dựa vào sự hoà tan khác nhau của chất trong hai môi trường không trộn lẫn. Khối lượng riêng chỉ quyết định lớp nào nằm trên, không phải nguyên tắc tách.'),
+M('1-10','ph',['1.10'],'Phần trăm khối lượng của nguyên tố carbon trong phân tử C_2H_6O là:',['52,17%','13,04%','34,78%','Không xác định được'],0,'M = 12 · 2 + 6 + 16 = 46. %C = 24 : 46 · 100% = 52,17%.\n13,04% là của H, 34,78% là của O.'),
+M('1-15','ph',['1.15'],'Dựa vào phổ IR của hợp chất X có công thức CH_3CH(OH)CH_3 dưới đây, hãy chỉ ra peak nào giúp dự đoán X có nhóm –OH?',['A','B','C','D'],0,'Peak A nằm ở khoảng 3300–3400 cm^{-1}, rộng và tù: đặc trưng của O–H trong alcohol.\nPeak B (khoảng 2970) là C–H. C và D nằm dưới 1500 cm^{-1}, không dùng để nhận ra –OH.',['ir',0]),
+M('1-19','ph',['1.19'],'Phổ khối lượng của naphthalene được biểu diễn như hình. Phân tử khối của naphthalene là:',['51','64','128','102'],2,'Peak ion phân tử [M^+] có m/z lớn nhất là 128, nên M = 128. Kiểm tra: C_{10}H_8 = 120 + 8 = 128.',['ms',0]),
+M('1-20','ph',['1.20','3.4'],'Chất X có công thức đơn giản nhất là CH_2O. Công thức phân tử của X có thể là:',['C_2H_4O','C_2H_4O_2','C_3H_6O_2','C_3H_6O'],1,'Công thức phân tử có dạng (CH_2O)_{n}, tức C : H : O = 1 : 2 : 1. Chỉ C_2H_4O_2 thoả mãn, với n = 2.'),
+M('1-21','ph',['1.21'],'Hợp chất X có %C = 34,62%, %H = 3,84%, còn lại là oxygen. Từ phổ MS xác định được phân tử khối của X là 104. Công thức phân tử của X là:',['CHO','C_3H_4O_4','C_4H_3O_3','C_3H_4O_2'],1,'%O = 100 − 34,62 − 3,84 = 61,54%.\nSố C = 34,62 · 104 : 1200 = 3. Số H = 3,84 · 104 : 100 = 4. Số O = 61,54 · 104 : 1600 = 4. Vậy X là C_3H_4O_4.\nLàm nhanh: chỉ C_3H_4O_4 có M = 104.'),
+M('2-15','ph',['2.15'],'Số sóng (cm^{-1}) hấp thụ đặc trưng của nhóm alcohol (–OH) trên phổ hồng ngoại của chất sau là:',['1054','2967','1463','3337'],3,'O–H của alcohol hấp thụ ở 3600–3300 cm^{-1}, peak rộng: chọn 3337.\n2967 là C–H, 1463 là dao động của C–H, 1054 là C–O.',['ir',2]),
+M('2-16','ph',['2.16'],'Cho phổ khối lượng của phenol như hình. Phân tử khối của phenol là:',['40','55','94','66'],2,'Peak có m/z lớn nhất là 94, nên M = 94. Kiểm tra: C_6H_5OH = 72 + 6 + 16 = 94.',['ms',1]),
+M('3-5','ph',['3.5'],'Dựa vào phổ IR của hợp chất X có công thức CH_3COCH_3 và bảng dưới đây, số sóng hấp thụ đặc trưng của nhóm C=O trong X là:',['2918 cm^{-1}','1715 cm^{-1}','1213 cm^{-1}','2995 cm^{-1}'],1,'CH_3COCH_3 là ketone. Tra bảng: C=O của ketone ở 1725–1700 cm^{-1}, nên chọn 1715. Peak này hẹp, nhọn và rất sâu.\n2918 và 2995 là C–H.',['ir',1,1]),
+M('1-22','ct',['1.22','3.7'],'Cho công thức khung phân tử như hình. Công thức cấu tạo tương ứng là:',['CH_3–CH_2–CH_2–CH_3','CH_2=CH–CH_2–CH_3','CH_2=C(CH_3)–CH_2–CH_3','CH_3–CH(CH_3)–CH_2–CH_3'],2,'Mỗi đầu mút và mỗi điểm gấp khúc là một nguyên tử C, vạch đôi là liên kết đôi. Hình có 5 C: đầu CH_2=, C ở giữa mang nhánh CH_3, rồi CH_2, rồi CH_3.\nLoại A và B vì chỉ có 4 C. Loại D vì không có liên kết đôi.',['sk',0]),
+M('1-23','ct',['1.23','2.14'],'Dãy nào gồm các chất là đồng đẳng của nhau?',['CH_3–CH_2–OH và CH_3–CH_2–CH_2–OH','CH_3–O–CH_3 và CH_3–CH_2–OH','CH_4, C_2H_6 và C_4H_8','CH_4 và C_3H_6'],0,'Đồng đẳng: hơn kém nhau một hay nhiều nhóm CH_2 và có cấu tạo, tính chất tương tự. A gồm hai alcohol hơn kém 1 CH_2.\nB là đồng phân. Trong C và D, C_4H_8 và C_3H_6 không cùng dãy alkane C_{n}H_{2n+2}.'),
+M('1-24','ct',['1.24'],'Dãy nào có các chất là đồng phân của nhau?',['C_2H_5OH, CH_3OCH_3','CH_3OCH_3, CH_3CHO','C_3H_7OH, C_2H_5OH','C_4H_{10}, C_6H_6'],0,'Đồng phân: cùng công thức phân tử, khác cấu tạo. C_2H_5OH và CH_3OCH_3 đều là C_2H_6O.\nCH_3CHO là C_2H_4O nên B sai. C là hai đồng đẳng.'),
+M('2-13','ct',['2.13'],'Cặp chất nào sau đây là đồng phân của nhau?',['C_2H_5OH và CH_3–O–C_2H_5','CH_3–O–CH_3 và CH_3CHO','CH_3–CH_2–CH_2–OH và CH_3–CH(OH)–CH_3','CH_3–CH_2–CH_2–CH_3 và CH_3–CH_2–CH=CH_2'],2,'Cả hai chất ở C đều là C_3H_8O, khác vị trí nhóm –OH.\nA: C_2H_6O và C_3H_8O. B: C_2H_6O và C_2H_4O. D: C_4H_{10} và C_4H_8.'),
+M('3-8','ct',['3.8'],'Cặp chất nào sau đây là đồng đẳng của nhau?',['HCHO, CH_3CHO','CH_3CH_2OH, C_3H_5(OH)_3','CH_3OCH_3, CH_3CHO','CH_3OH, CH_3OCH_3'],0,'HCHO và CH_3CHO đều là aldehyde no, đơn chức, hơn kém 1 CH_2.\nB khác số nhóm –OH. C và D khác loại nhóm chức.'),
+M('3-10','ct',['3.10'],'Hiện tượng các chất có cùng công thức phân tử nhưng khác nhau về cấu tạo hoá học được gọi là hiện tượng:',['đồng khối','đồng đẳng','đồng phân','đồng vị'],2,'Cùng công thức phân tử, khác cấu tạo: đồng phân. Đồng đẳng thì hơn kém nhau nhóm CH_2. Đồng vị nói về nguyên tử cùng số proton, khác số neutron.'),
+D('d1-1a','n',['1.II.1a'],'Nhỏ dung dịch NH_3 đến dư vào dung dịch AlCl_3 thu được kết tủa.',0,'AlCl_3 + 3NH_3 + 3H_2O → Al(OH)_3↓ + 3NH_4Cl. NH_3 là base yếu nên không hoà tan được Al(OH)_3, dù dư vẫn còn kết tủa keo trắng. Nếu dùng NaOH dư thì kết tủa tan.'),
+D('d1-1b','n',['1.II.1b'],'CuO tác dụng với dung dịch HNO_3 đặc, giải phóng khí NO_2.',1,'Cu trong CuO đã ở mức +2, không bị oxi hoá thêm, nên chỉ là phản ứng acid với oxide base: CuO + 2HNO_3 → Cu(NO_3)_2 + H_2O. Không có khí NO_2.'),
+D('d2-1a','n',['2.II.1a'],'NH_4HCO_3 có thể được dùng làm bột nở một số loại bánh (như bánh bao…).',0,'Khi hấp nóng: NH_4HCO_3 → NH_3 + CO_2 + H_2O. Các khí sinh ra làm bánh phồng xốp.'),
+D('d2-1c','n',['2.II.1c','3.II.2a'],'Cu tác dụng với dung dịch HNO_3 đặc, nóng giải phóng khí màu nâu đỏ.',0,'Cu + 4HNO_3 (đặc) → Cu(NO_3)_2 + 2NO_2 + 2H_2O. NO_2 có màu nâu đỏ.\nSo với câu CuO: Cu kim loại là chất khử nên mới tạo NO_2.'),
+D('d1-1c','s',['1.II.1c'],'H_2SO_4 98% có D = 1,84 g/cm^{3}; nhẹ hơn nước.',1,'Nước có D khoảng 1 g/cm^{3}, nên H_2SO_4 98% nặng gần gấp đôi nước. Vì vậy khi pha loãng phải rót từ từ acid vào nước, không làm ngược lại.'),
+D('d1-1d','s',['1.II.1d'],'Khi tác dụng với kim loại, sulfur thể hiện tính oxi hoá.',0,'S nhận electron từ kim loại, số oxi hoá từ 0 xuống −2, ví dụ Fe + S → FeS.'),
+D('d2-1b','s',['2.II.1b','3.II.2d'],'Khi tác dụng với kim loại, sulfur thể hiện tính khử.',1,'Với kim loại, S từ 0 xuống −2 nên là chất oxi hoá. S thể hiện tính khử khi gặp phi kim mạnh hơn như O_2, F_2.\nCâu này xuất hiện ở cả 3 đề, chỉ đổi chữ "oxi hoá" và "khử": đọc kĩ chữ cuối.'),
+D('d2-1d','s',['2.II.1d'],'Khi tiếp xúc với H_2SO_4 đặc, dễ gây bỏng nặng.',0,'H_2SO_4 đặc háo nước mạnh, có tính oxi hoá mạnh và toả nhiều nhiệt khi gặp nước nên gây bỏng nặng. Bị dính phải rửa ngay với nhiều nước.'),
+D('d1-2a','hc',['1.II.2a','2.II.2a','3.II.2c'],'Liên kết hoá học trong hợp chất hữu cơ chủ yếu là liên kết ion.',1,'Chủ yếu là liên kết cộng hoá trị. Câu này có ở cả 3 đề.'),
+D('d1-2b','hc',['1.II.2b','3.II.2b'],'Khi thu được hỗn hợp gồm tinh dầu sả nổi trên lớp nước, tách lấy tinh dầu là phương pháp chiết.',0,'Tinh dầu và nước là hai lớp lỏng không tan vào nhau, tách bằng phễu chiết. Còn bước trước đó, lôi cuốn hơi nước để lấy tinh dầu ra khỏi cây sả, mới là chưng cất.'),
+D('d2-2b','hc',['2.II.2b','3.II.1b'],'Phương pháp kết tinh dùng để tách và tinh chế các chất có nhiệt độ sôi khác nhau.',1,'Nhiệt độ sôi khác nhau là nguyên tắc của chưng cất. Kết tinh dựa vào độ tan khác nhau và sự thay đổi độ tan của chất rắn theo nhiệt độ.'),
+D('d3-1c','hc',['3.II.1c'],'Hoá học hữu cơ là ngành hoá học chuyên nghiên cứu các hợp chất của carbon (trừ CO, CO_2, muối carbonate, hợp chất cyanide, carbide…).',0,'Đúng theo định nghĩa trong sách giáo khoa.'),
+D('d1-2c','ph',['1.II.2c'],'Phổ khối lượng (MS) dùng để xác định khối lượng riêng của các chất.',1,'Phổ MS cho biết phân tử khối, không phải khối lượng riêng.'),
+D('d2-2c','ph',['2.II.2c'],'Phổ khối lượng (MS) dùng để xác định công thức phân tử hợp chất hữu cơ.',[0,1],'Câu này diễn đạt chưa chặt, nên hỏi lại giáo viên để biết đáp án của đề. Mình không trừ điểm lựa chọn nào.\nXét chặt chẽ: phổ MS trực tiếp cho phân tử khối, còn cần thêm % khối lượng các nguyên tố mới ra công thức phân tử, nên có thể coi là sai. Nếu hiểu là MS được dùng trong quá trình lập công thức phân tử thì đúng.'),
+D('d1-2d','ct',['1.II.2d','3.II.1d'],'Những hợp chất hữu cơ khác nhau nhưng có cùng công thức phân tử được gọi là các chất đồng phân của nhau.',0,'Đúng theo định nghĩa đồng phân.'),
+D('d2-2d','ct',['2.II.2d'],'C_2H_5OH và CH_3OCH_3 là đồng phân của nhau.',0,'Cùng công thức phân tử C_2H_6O, khác nhóm chức: một chất là alcohol, một chất là ether.'),
+D('d3-1a','ct',['3.II.1a'],'Hợp chất (X) có công thức khung phân tử như hình. Số liên kết σ và liên kết π có trong (X) lần lượt là 13, 1.',1,'X là CH_3–CH=CH–CH_2–OH, tức C_4H_8O.\nLiên kết σ: 7 C–H + 3 C–C + 1 C–O + 1 O–H = 12. Liên kết π: 1 (trong C=C). Vậy đúng phải là 12, 1.\nMẹo: phân tử mạch hở có số σ = số nguyên tử − 1 = 13 − 1 = 12.',['sk',1])];
+const by=Object.fromEntries(Q.map(q=>[q.id,q]));
+
+/* ---------- phổ ---------- */
+const IR=[
+{n:'Propan-2-ol (Đề 1)',p:[[3350,130,80],[2970,26,76],[2925,30,50],[2875,30,35],[1465,18,62],[1380,16,75],[1310,28,62],[1160,16,78],[1125,18,80],[950,12,86],[815,10,76],[640,75,55]],l:[[3350,'A'],[2970,'B'],[1465,'C'],[815,'D']],z:[3300,3600,'O–H'],zz:[3200,3600],x:'Lòng chảo rộng ở khoảng 3350 cm^{-1} là O–H, tương ứng peak A. Ngay cạnh nó, peak nhọn B ở khoảng 2970 cm^{-1} là C–H.'},
+{n:'Acetone (Đề 3)',p:[[3410,25,14],[2995,28,28],[2918,30,24],[1715,17,88],[1422,16,50],[1363,14,78],[1213,14,75],[1093,14,22],[903,12,18],[530,12,72]],l:[[2995,'2995'],[1715,'1715'],[1213,'1213']],z:[1700,1725,'C=O'],zz:[1650,1780],x:'Peak nhọn, rất sâu ở 1715 cm^{-1} nằm trong khoảng 1725–1700 của C=O ketone. Vùng 3300–3600 không có lòng chảo rộng nên chất này không phải alcohol.'},
+{n:'2-methylbutan-1-ol (Đề 2)',p:[[3337,120,55],[2967,24,70],[2928,20,50],[2882,24,52],[1463,16,35],[1385,14,22],[1054,14,55],[1015,14,32],[660,70,12]],l:[[3337,'3337'],[2967,'2967'],[1463,'1463'],[1054,'1054']],z:[3300,3600,'O–H'],zz:[3200,3600],x:'Peak 3337 cm^{-1} rộng, nằm trong vùng 3600–3300: đó là O–H của alcohol. Peak 1054 cm^{-1} là C–O, chỉ dùng để tham khảo thêm.'}];
+const MS=[
+{n:'Naphthalene',p:[[51,22],[64,15],[102,12],[128,100]],l:[51,64,102,128],m:128,max:150,f:'C_{10}H_8'},
+{n:'Phenol',p:[[27,5],[39,9],[40,18],[55,14],[65,33],[66,60],[77,3],[94,100]],l:[40,55,66,94],m:94,max:130,f:'C_6H_5OH'},];
+const tx=(x,y,s,a='middle',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}" ${c}>${s}</text>`;
+function drawIR(el,k,hi){const w=el.clientWidth||560,h=+el.getAttribute('height'),L=34,R=w-10,B=h-40,U=30,X=v=>L+(4000-v)/3500*(R-L),Y=t=>B-t/100*(B-U),d=IR[k];
+const val=v=>Math.max(3,96-d.p.reduce((s,[c,g,a])=>s+a*Math.exp(-(((v-c)/g)**2)),0));let s='';
+if(hi){const a=X(d.zz[1]),b=X(d.zz[0]);s+=`<rect x="${a}" y="${U-8}" width="${b-a}" height="${B-U+8}" fill="#ffd91a" opacity=".55"/>`+tx((a+b)/2,14,d.z[2])}
+let pa='';for(let v=4000;v>=500;v-=5)pa+=(pa?'L':'M')+X(v).toFixed(1)+' '+Y(val(v)).toFixed(1);
+s+=`<path d="M${L} ${U}V${B}H${R}" fill="none" stroke="currentColor"/><path d="${pa}" fill="none" stroke="var(--acc)" stroke-width="2"/>`;
+for(const v of[4000,3000,2000,1000])s+=`<path d="M${X(v)} ${B}v5" stroke="currentColor"/>`+tx(X(v),B+19,v,v==4000?'start':'middle');
+s+=tx((L+R)/2,h-4,'Số sóng (cm⁻¹)')+tx(L-5,Y(100)+5,'100','end')+tx(L-5,Y(50)+5,'50','end');
+for(const[v,t]of d.l)s+=tx(X(v),Math.min(B-4,Y(val(v))+16),t);el.innerHTML=s}
+function drawMS(el,k,hi){const w=el.clientWidth||560,h=+el.getAttribute('height'),L=36,R=w-10,B=h-40,U=30,d=MS[k],X=v=>L+v/d.max*(R-L),Y=t=>B-t/100*(B-U);let s=`<path d="M${L} ${U-8}V${B}H${R}" fill="none" stroke="currentColor"/>`;
+for(let v=20;v<d.max;v+=w<420?40:20)s+=`<path d="M${X(v)} ${B}v5" stroke="currentColor"/>`+tx(X(v),B+19,v);
+for(const v of[50,100])s+=tx(L-5,Y(v)+5,v,'end');s+=tx((L+R)/2,h-4,'m/z');
+for(const[m,i]of d.p){const on=hi&&m==d.m;s+=`<path d="M${X(m)} ${B}V${Y(i)}" stroke="${on?'var(--no)':'var(--acc)'}" stroke-width="${on?5:2.5}"/>`;if(d.l.includes(m))s+=tx(X(m)+(m==106?3:m==105?-3:0),Y(i)-7,m,m==105?'end':m==106?'start':'middle')}el.innerHTML=s}
+const SK=['<svg viewBox="0 0 220 130" style="max-width:240px"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M100 60V14M100 60L52 88M97 71L58 94M100 60L148 88L196 60"/></g></svg>','<svg viewBox="0 0 300 100" style="max-width:320px"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 60L64 32L114 60L164 32L206 55M70 45L109 67"/></g><text x="212" y="66" style="font-size:22px">OH</text></svg>'];
+const IRT=`<table><tr><th>Hợp chất</th><th>Liên kết</th><th>Số sóng (cm<sup>-1</sup>)</th></tr>${[['Alcohol','O–H','3600–3300'],['Aldehyde','C=O','1740–1720'],['','C–H','2900–2700'],['Carboxylic acid','C=O','1725–1700'],['','O–H','3300–2500'],['Ester','C=O','1750–1735'],['','C–O','1300–1000'],['Ketone','C=O','1725–1700'],['Amine','N–H','3500–3300']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+/* ---------- trạng thái ---------- */
+const KEY='hoa11-hk1';let st,undo=null;
+const base=()=>({a:{now:{},end:{}},list:Q.map(q=>q.id),i:0,f:{type:'',de:'',t:''},mode:'now',done:false});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const A=()=>st.a[st.mode],shown=id=>A()[id]!=null&&st.mode=='now'||st.mode=='end'&&st.done;
+const right=id=>A()[id]!=null&&by[id].a.includes(A()[id]);
+const pool=t=>Q.filter(q=>(!st.f.type||q.k==st.f.type)&&(!st.f.de||q.src.some(s=>s[0]==st.f.de))&&(!t||q.t==t));
+const fresh=()=>{st.list=pool(st.f.t).map(q=>q.id);st.i=0;st.done=false;render()};
+const srcT=s=>{const p=s.split('.');return p.length==2?`Đề ${p[0]} câu ${p[1]}`:`Đề ${p[0]} phần II câu ${p[2][0]}${p[2][1]}`};
+function render(){save();const L=st.list,has=L.length>0,id=L[st.i],q=by[id];
+for(const m of['now','end'])$('m-'+m).setAttribute('aria-pressed',st.mode==m);
+$('submit').hidden=st.mode=='now'||st.done;$('f-type').value=st.f.type;$('f-de').value=st.f.de;
+const n=L.filter(i=>A()[i]!=null).length,r=L.filter(right).length,vis=st.mode=='now'||st.done;
+$('sc').textContent=vis?`${r}/${L.length}`:`${n}/${L.length}`;$('sct').textContent=vis?`câu đúng, đã làm ${n}`:'câu đã làm';
+$('topics').innerHTML=[['','Tất cả chủ đề'],...Object.entries(T)].map(([k,v])=>{const p=pool(k),g=vis?p.filter(x=>right(x.id)).length:p.filter(x=>A()[x.id]!=null).length;return`<button data-t="${k}" aria-pressed="${st.f.t==k}" ${p.length?'':'disabled'}><span>${v}</span><span>${g}/${p.length}</span><u><s style="width:${p.length?g/p.length*100:0}%"></s></u></button>`}).join('');
+$('grid').innerHTML=L.map((x,j)=>`<button data-j="${j}" aria-label="Câu ${j+1}" ${j==st.i?'aria-current="true"':''} class="${A()[x]==null?'':!shown(x)?'sel':right(x)?'ok':'no'}">${j+1}</button>`).join('');
+$('prev').disabled=!st.i;$('next').disabled=!has||st.i>=L.length-1;
+const sh=has&&shown(id);$('redo').hidden=!has||A()[id]==null||st.mode=='end'&&st.done;
+$('wrong').disabled=!vis||!L.some(x=>A()[x]!=null&&!right(x));
+$('undo').hidden=!undo;
+if(!has){$('meta').innerHTML=$('opts').innerHTML=$('fig').innerHTML='';$('q').textContent='Không có câu nào khớp bộ lọc này. Chọn lại chủ đề hoặc loại câu.';$('ex').hidden=true;return}
+$('meta').innerHTML=`<b>Câu ${st.i+1}/${L.length}</b><span>${q.k=='tn'?'Trắc nghiệm':'Đúng hay sai?'}</span><span>${q.src.map(srcT).join(' · ')}</span>${q.src.length>1?`<b>Lặp lại ${q.src.length} lần</b>`:''}`;
+$('q').innerHTML=F(q.q);
+const f=q.fig;$('fig').innerHTML=!f?'':f[0]=='sk'?SK[f[1]]:`<svg id="fs" height="230" role="img" aria-label="Phổ của câu hỏi"></svg>${f[2]?IRT:''}<p class="cap">Hình vẽ lại gần đúng theo đề.</p>`;figs();
+$('opts').innerHTML=q.o.map((o,j)=>{const me=A()[id]===j,ok=q.a.includes(j),c=sh?ok?'ok':me?'no':'':me?'sel':'';return`<button data-o="${j}" class="${c}" ${sh?'disabled':''}>${q.k=='tn'?`<i>${'ABCD'[j]}</i>`:''}<span>${F(o)}</span>${sh?`<em>${ok&&q.a.length>1?me?'Bạn chọn':'Chấp nhận':ok?me?'Đúng rồi':'Đáp án':me?'Bạn chọn':''}</em>`:''}</button>`}).join('');
+$('ex').hidden=!sh;if(sh)$('ex').innerHTML=`<b>${q.a.length>1?'Đề cần xem lại':A()[id]==null?'Bạn chưa làm câu này':right(id)?'Chính xác':'Chưa đúng'}</b><p>${F(q.e)}</p>`}
+function figs(){const q=by[st.list[st.i]],e=$('fs');if(e&&q?.fig)(q.fig[0]=='ir'?drawIR:drawMS)(e,q.fig[1],false)}
+
+/* ---------- sự kiện ---------- */
+function pick(o){const id=st.list[st.i];if(!id||shown(id)||o>=by[id].o.length)return;A()[id]=o;render()}
+const go=d=>{const n=st.i+d;if(n>=0&&n<st.list.length){st.i=n;render()}};
+const on=(i,f)=>$(i).addEventListener('click',f),del=(i,a,f)=>on(i,e=>{const b=e.target.closest(`[data-${a}]`);if(b&&!b.disabled)f(b.dataset[a])});
+function boot(d){let s=d&&d.a?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+st=Object.assign(base(),s||{});st.list=st.list.filter(i=>by[i]);st.i=Math.max(0,Math.min(st.i,st.list.length-1));
+del('opts','o',o=>pick(+o));del('grid','j',j=>{st.i=+j;render()});del('topics','t',t=>{st.f.t=t;fresh()});for(const k of['type','de'])$('f-'+k).addEventListener('change',e=>{st.f[k]=e.target.value;if(!pool(st.f.t).length)st.f.t='';fresh()});
+on('prev',()=>go(-1));on('next',()=>go(1));on('redo',()=>{delete A()[st.list[st.i]];render()});
+for(const m of['now','end'])on('m-'+m,()=>{st.mode=m;st.done=false;render()});
+on('submit',()=>{st.done=true;render()});
+on('shuf',()=>{for(let i=st.list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[st.list[i],st.list[j]]=[st.list[j],st.list[i]]}st.i=0;render()});
+on('wrong',()=>{const w=st.list.filter(x=>A()[x]!=null&&!right(x));w.forEach(x=>delete A()[x]);st.list=w;st.i=0;st.done=false;render()});
+on('reset',()=>{undo=JSON.stringify(st);st.list.forEach(x=>delete A()[x]);st.i=0;st.done=false;render()});
+on('undo',()=>{st=JSON.parse(undo);undo=null;render()});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT/.test(e.target.tagName))return;const q=by[st.list[st.i]],k=e.key.toLowerCase(),n='1234'.indexOf(k),l='abcd'.indexOf(k);if(k=='arrowright')go(1);else if(k=='arrowleft')go(-1);else if(n>=0)pick(n);else if(l>=0&&q?.k=='tn')pick(l)});
+let rw=innerWidth;addEventListener('resize',()=>{if(rw!=innerWidth){rw=innerWidth;figs()}});
+render()}
+const h=window.claude?.hot;h?.snapshot?.(()=>st);h?.ready?h.ready(boot):boot(h?.data);
+}</script></body></html>
